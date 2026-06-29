@@ -1,0 +1,5 @@
+{
+  "name": "session-manage",
+  "description": "List, preview, and delete Claude Code sessions via the bundled csm CLI.",
+  "version": "0.1.0"
+}
