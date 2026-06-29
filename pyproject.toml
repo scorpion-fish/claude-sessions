@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "claude-sessions"
+version = "0.1.0"
+description = "List, preview, and reversibly delete Claude Code sessions — CLI, curses TUI, and Claude Code plugin."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "claude-sessions contributors" }]
+keywords = ["claude", "claude-code", "sessions", "cli", "tui", "plugin", "curses"]
+classifiers = [
+    "Environment :: Console",
+    "Environment :: Console :: Curses",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Utilities",
+]
+# Zero runtime dependencies — everything uses the Python standard library.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+csm = "claude_sessions.cli:main"
+claude-sessions = "claude_sessions.tui.app:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/claude_sessions"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+# pycodestyle errors/warnings + pyflakes. Conservative, dependency-free.
+select = ["E", "F", "W"]
