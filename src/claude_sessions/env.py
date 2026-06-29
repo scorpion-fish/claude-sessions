@@ -41,7 +41,7 @@ def current_session_id() -> str | None:
 def decode_project_dir(name: str) -> str:
     """Decode an encoded project directory name back into a filesystem path.
 
-    Claude encodes ``/home/claw/src`` as ``-home-claw-src`` — every slash becomes
+    Claude encodes ``/home/me/code/myapp`` as ``-home-me-code-myapp`` — every slash becomes
     a dash. This inverts that mapping for display purposes only.
     """
     return name.replace("-", "/")

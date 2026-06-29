@@ -27,8 +27,8 @@ class SessionInfo:
     """A lightweight, fully-resolved description of one session."""
 
     id: str
-    project: str  # encoded directory name, e.g. "-home-claw-src"
-    project_decoded: str  # human path, e.g. "/home/claw/src"
+    project: str  # encoded directory name, e.g. "-home-me-code-myapp"
+    project_decoded: str  # human path, e.g. "/home/me/code/myapp"
     jsonl_path: Path
     last_active: datetime  # UTC, from the file's mtime
     size_bytes: int

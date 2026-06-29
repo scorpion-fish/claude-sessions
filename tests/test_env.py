@@ -39,7 +39,7 @@ class EnvTest(unittest.TestCase):
             del os.environ["CLAUDE_CODE_SESSION_ID"]
 
     def test_decode_project_dir(self) -> None:
-        self.assertEqual(decode_project_dir("-home-claw-src"), "/home/claw/src")
+        self.assertEqual(decode_project_dir("-home-me-code-myapp"), "/home/me/code/myapp")
 
 
 if __name__ == "__main__":

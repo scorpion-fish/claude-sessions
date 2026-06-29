@@ -39,7 +39,7 @@ share one core library so deletion logic is identical.
 ## Ground-truth facts (verified on this machine)
 
 - Sessions live at `~/.claude/projects/<encoded-project-path>/<session-uuid>.jsonl`.
-  Example: `~/.claude/projects/-home-claw-src/0ff44181-…jsonl`.
+  Example: `~/.claude/projects/-home-me-code-myapp/abc123de-….jsonl`.
 - Each line is one JSON record; relevant `type` values: `user`, `assistant`,
   `mode`, `permission-mode`, `last-prompt`, `summary` (may be absent — do not
   rely on it). `message.content` is either a string or a list of content blocks.
@@ -101,7 +101,7 @@ share one core library so deletion logic is identical.
 | --------------- | --------------------------------------------------------------- |
 | id              | filename `<uuid>`                                               |
 | project         | parent dir name (encoded)                                       |
-| project_decoded | decoded path (`-home-claw-src` → `/home/claw/src`)              |
+| project_decoded | decoded path (`-home-me-code-myapp` → `/home/me/code/myapp`)     |
 | jsonl_path      | absolute path to the `.jsonl`                                   |
 | last_active     | file mtime (UTC)                                                |
 | size_bytes      | file size                                                       |

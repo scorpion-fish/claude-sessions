@@ -56,7 +56,7 @@ csm list          # prints your sessions
 
 ```bash
 csm list                       # all sessions, newest first
-csm list --project -home-claw-src   # one project only
+csm list --project -home-me-code-myapp   # one project only
 csm list --json                # machine-readable
 
 csm show 2                     # preview the 2nd row (also accepts a uuid)
@@ -72,9 +72,9 @@ Sample output:
 
 ```
 #   project             last active (UTC)   size  title
-1   -home-claw-src      2026-06-29 05:07  797K   *背景：claude code cli 每次默认开启一个新 session…
-2   -home-claw-src-LobsterAI 2026-06-29 05:06 2333K   LobsterAI 源码目录：~/src/LobsterAI …
-3   -home-claw-src-career-ops 2026-06-29 04:25 150K   <无标题>
+1   -home-me-code-myapp 2026-06-29 09:07  120K   *fix login redirect bug…
+2   -home-me-code-api   2026-06-29 08:42  343K   add retry to db client
+3   -home-me-notes      2026-06-28 22:10   14K   <无标题>
   (* = current session, cannot be deleted)
 ```
 
@@ -88,7 +88,7 @@ A split-pane curses browser: sessions on the left, a live preview on the right.
 ```
 ┌ Claude Sessions ─────────────┬──────────────────────────┐
 │ > * 06-29 05:07 标题一        │ # 标题一                 │
-│   06-29 05:06 标题二          │ /home/claw/src · 797K    │
+│   06-29 05:06 标题二          │ /home/me/code/myapp · 797K│
 │   06-29 04:25 <无标题>        │ user: 第一个问题…        │
 │                              │ assistant: 回答…          │
 ├──────────────────────────────┴──────────────────────────┤
@@ -107,7 +107,7 @@ A split-pane curses browser: sessions on the left, a live preview on the right.
 ## Claude Code plugin
 
 ```text
-/plugin marketplace add /home/claw/aidev/claude-sessions/plugin
+/plugin marketplace add /path/to/claude-sessions/plugin
 /plugin install session-manage
 ```
 
@@ -127,7 +127,7 @@ The plugin simply drives `csm`, so behavior is identical to the CLI.
 - **Sessions** are `~/.claude/projects/<encoded-project>/<uuid>.jsonl` (one
   JSON object per line). A session may also have a same-named directory
   (`<uuid>/subagents/…`) — deleting a session removes both.
-- **Project decoding**: `/home/claw/src` is stored as `-home-claw-src`
+- **Project decoding**: `/home/me/code/myapp` is stored as `-home-me-code-myapp`
   (slashes → dashes); the tool inverts this for display.
 - **Title**: the text of the first real user message, truncated to 60 chars.
 - **Deletion** is a `mv` into the trash plus a `<uuid>.meta.json` sidecar
