@@ -35,7 +35,7 @@ backed by the same engine:
 ## Install
 
 ```bash
-git clone <repo-url> claude-sessions
+git clone https://github.com/scorpion-fish/claude-sessions.git claude-sessions
 cd claude-sessions
 
 # Option A — install onto PATH (enables `csm`, `claude-sessions`, and the plugin)

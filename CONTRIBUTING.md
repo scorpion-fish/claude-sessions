@@ -6,7 +6,7 @@ focused, so the contribution flow is lightweight.
 ## Development setup
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/scorpion-fish/claude-sessions.git
 cd claude-sessions
 python -m venv .venv && source .venv/bin/activate   # optional
 pip install -e ".[dev]"   # installs the package + pytest (optional)
